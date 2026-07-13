@@ -28,7 +28,7 @@ int main(void){
     int puta = re_strcspn(var, "\n");
     printf("%d\n", puta); 
     char demo_buffer[256] = "Hola";
-    re_strcat(", soy gay y me gustan las pollas", demo_buffer);
+    re_strcat(", me gusta comer macarrones", demo_buffer);
     printf("El demo bufer ahora es: %s\n", demo_buffer);
     return 0;
 } 
