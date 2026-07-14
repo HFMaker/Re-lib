@@ -1,5 +1,8 @@
 #include "re:lib.h"
-#include <stdio.h>
+
+
+
+
 re_size_t re_strlen(const char *str){ 
     
     // re_strlen("Python"); -> 6
@@ -31,6 +34,48 @@ int re_strcmp(const char *str1, const char *str2){
     
 }
 
+int re_tolower(char string[]){
+
+    //char name[] = "KIRITO"
+    //re_tolower(name);
+    //printf("%s\n", name); -> kirito
+    
+    int i = 0;
+    int j = (int) string[i];
+    
+    while (string[i] != '\0'){
+
+    int j = (int) string[i]; 
+    if (string[i] >= 65 && string[i] <= 90){ j += 32;}
+    string[i] = (char)j;
+    i++;
+    }
+
+    return 0;
+}
+
+int re_toupper(char string[]){
+
+    //char name[] = "Hatsune Miku"
+    //re_toupper(name);
+    //printf("%s\n", name) -> HATSUNE MIKU 
+    
+    int i = 0;
+    int j = (int) string[i];
+    
+    while (string[i] != '\0'){
+
+    int j = (int) string[i]; 
+    if (string[i] >= 97 && string[i] <= 122){ j -= 32;}
+    string[i] = (char)j;
+    i++;
+    }
+
+    return 0;
+}
+
+
+
 re_size_t re_strcspn(const char *str, const char *obj){
 
     // re_strcspn("SubaruNatsuki\n", "\n"); -> 13
@@ -47,13 +92,17 @@ char* re_strcat(const char *restrict source, char *restrict dest){
 
     int i = re_strlen(dest);
     dest[i] = ' ';
-    for (int j = 0; source[j] != '$' ; i++, j++, source++) dest[i] = *source;
-    
+    for (int j = 0; dest[j] != '\0' ; i++, j++, source++) dest[i] = *source;
+    dest[i] = '\0';
     return dest;
 
 }
 
-int re_strcpy(char *string, char buffer[]){ 
+int re_strcpy(char *string, char buffer[]){
+
+    //buffer[64] = "Hi there!";
+    //re_strcpy("How are you doing?", buffer);
+    //printf("%s\n", buffer); -> How are you doing?
 
     if (string >= buffer) return 1;
     if (!string || !buffer) return 1;

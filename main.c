@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "re:lib.h"
-#include <string.h>
+
 
 int main(void){
     puts("--------------Prueba de re_strlen---------------");
@@ -26,10 +26,23 @@ int main(void){
     char *var = "SubaruNatsuki\n";
     char *var2= "Pepito García";
     int puta = re_strcspn(var, "\n");
+<<<<<<< HEAD
     printf("%d\n", puta); 
     char demo_buffer[256] = "Hola";
     re_strcat(", me gusta comer macarrones", demo_buffer);
+=======
+    printf("La posicion del caracter \"\\n\" en el es string es: %d\n", puta);
+    puts("-------------Prueba de re_strcat----------------");
+    char demo_buffer[128] = "Hola";
+    re_strcat(", me gustan los macarrones con queso y más", demo_buffer);
+>>>>>>> 560fff4 (added tolower and toupper implementations)
     printf("El demo bufer ahora es: %s\n", demo_buffer);
+    char string[] = "SUBARU NATSUKI";
+    re_tolower(string);
+    printf("%s\n", string);
+    char name[] = "Hatsune Miku";
+    re_toupper(name);
+    printf("%s\n", name);
     return 0;
 } 
 
