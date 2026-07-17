@@ -1,7 +1,15 @@
 #include "re:lib.h"
-
-
-
+#include <stdio.h>
+/*SIGUIENTES FUNCIONES QUE PODRÍA IMPLEMENTAR:
+ *strncpy(), strncat() y strncmp(): lo mismo que he hecho pero con un parámetro
+ * (número máximo de bytes/chars)
+ * memcpy(): copia n bytes de un lugar a otro. Es más general que strcpy() porque
+ * no le importa el null terminator
+ * memmove(): lo mismo que memcpy(), pero es seguro para regiones de memoria
+ * que están superpuestas
+ * memset(): rellena n bytes con un valor específico. Se suele usar para inicializar memoria
+ * memcp(): similar a strcmp, pero compara dos bloques de memoria byte a byte
+ * */
 
 re_size_t re_strlen(const char *str){ 
     
@@ -12,6 +20,65 @@ re_size_t re_strlen(const char *str){
     while (*str++) count++;
     return count;
 
+}
+
+char* re_strchr(char *string, const char chr){
+
+    //char *city = Washington;
+    //re_strchr(city, 'g'); -> char* to g
+    //re_strchr(city, '#'); -> re_NULL 
+
+    if (!string) return re_NULL;
+    char **ptr = &string;
+    while (*string != '\0'){ if (*string == chr) return *ptr; *string++;}
+
+    return re_NULL;
+
+}
+
+char* re_strrchr(char *string, const char chr){
+
+    //char *movie = "Avengers: Endgame";
+    //re_strrchr = (movie, 'a'); -> char* to a (*++char would be 'm')
+    //re_strchr = (movie, '@'); -> re_NULL
+
+    if (!string) return re_NULL;
+    int len = re_strlen(string);
+    len--;
+    
+    while (string[len] != 0){
+        char *ptr = &string[len];
+        if (string[len] == chr) return (char*) ptr; 
+        len--; 
+    }
+
+    return re_NULL;
+}
+
+char* re_strstr(const char *str1, const char *str2){
+
+    int i = 0;
+    int j = 0;
+    if (*str2 == "") return (char*) str1;
+
+
+    while (str1[i] != '\0'){
+    
+    if (str1[i] == str2[j]){
+        const char *ptr = &str1[i];
+        while (str2[j] != '\0'){
+            if (str1[i] != str2[j]) break;
+            i++;
+            j++;
+        }
+
+        if (str2[j] == '\0') return (char*)ptr;
+        j = 0;
+    }
+    i++;
+    }
+
+    return re_NULL;
 }
 
 int re_strcmp(const char *str1, const char *str2){
@@ -87,7 +154,8 @@ re_size_t re_strcspn(const char *str, const char *obj){
 
 char* re_strcat(const char *restrict source, char *restrict dest){
 
-    // re_strcat("Hola", "Adios"); -> HolaAdios
+    //char word[64] = "Hola";
+    // re_strcat("Adios", word); -> HolaAdios
 
 
     int i = re_strlen(dest);
@@ -104,10 +172,10 @@ int re_strcpy(char *string, char buffer[]){
     //re_strcpy("How are you doing?", buffer);
     //printf("%s\n", buffer); -> How are you doing?
 
-    if (string >= buffer) return 1;
-    if (!string || !buffer) return 1;
+    if (string >= buffer) return -1;
+    if (!string || !buffer) return -1;
     int i = 0;
-    do {buffer[i] = string[i]; i++;} while (string[i] != '\0');
+    while (string[i] != '\0') {buffer[i] = string[i], i++;}
     buffer[i] = '\0';
     return 0;
 
