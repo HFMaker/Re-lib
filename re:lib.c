@@ -1,5 +1,6 @@
 #include "re:lib.h"
 #include <stdio.h>
+
 /*SIGUIENTES FUNCIONES QUE PODRÍA IMPLEMENTAR:
  *strncpy(), strncat() y strncmp(): lo mismo que he hecho pero con un parámetro
  * (número máximo de bytes/chars)
@@ -11,6 +12,8 @@
  * memcp(): similar a strcmp, pero compara dos bloques de memoria byte a byte
  * */
 
+// ------ Funciones de strings ---------------
+
 re_size_t re_strlen(const char *str){ 
     
     // re_strlen("Python"); -> 6
@@ -19,6 +22,16 @@ re_size_t re_strlen(const char *str){
     re_size_t count = 0; 
     while (*str++) count++;
     return count;
+
+}
+
+リーサイズT リーストリンレン(コンスとチャル *ストリ){
+
+
+    リーサイズT カウント = 0;
+    ウアイラ (*ストリ++) カウント++;
+    リタルヌ カウント;
+
 
 }
 
@@ -166,21 +179,50 @@ char* re_strcat(const char *restrict source, char *restrict dest){
 
 }
 
-int re_strcpy(char *string, char buffer[]){
+char* re_strcpy(char buffer[], const char *string){
 
     //buffer[64] = "Hi there!";
-    //re_strcpy("How are you doing?", buffer);
+    //re_strcpy(buffer, "How are you doing?");
     //printf("%s\n", buffer); -> How are you doing?
 
-    if (string >= buffer) return -1;
-    if (!string || !buffer) return -1;
+    if (string >= buffer) return re_NULL;
+    if (!string || !buffer) return re_NULL;
     int i = 0;
     while (string[i] != '\0') {buffer[i] = string[i], i++;}
     buffer[i] = '\0';
-    return 0;
+    return (char*) buffer;
 
 }
 
+char* re_strncpy(char buffer[], const char *string, int bytes){
 
+
+    return re_NULL;
+
+} 
+
+// -------- Funciones de memoria o algo así -------------
+
+void *re_memcpy(void *dest, const void *src, re_size_t size){
+
+unsigned char *d = dest;
+const unsigned char *s = src;
+
+while(size--) *d++ = *s++;
+return dest;
+
+}
+
+void *re_memmove(void *dest, const void *src, re_size_t size){
+
+unsigned char *d = dest;
+const unsigned char *s = src;
+
+if (d < s) while (size--) *d++ = *s++;
+if (d > s) while (size--) *--d = *--s;
+
+return dest;
+
+}
 
 

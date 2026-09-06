@@ -18,7 +18,7 @@ int main(void){
     puts("-------------Prueba de re_strpcy----------------");
     char buffer[64] = "MikuDayoooo";
     printf("Antes el contenido del buffer era: %s\n", buffer);
-    re_strcpy("Tetooooo", buffer);
+    char *temp = re_strcpy(buffer, "Tetoooooo");
     printf("Ahora el contenido del buffer es: %s\n", buffer);
     puts("------------Prueba de re_strcspn----------------");
     char *var = "SubaruNatsuki\n";
@@ -53,15 +53,14 @@ int main(void){
         printf("El siguiente valor de cola debería ser: %c\n", *++cola);
     } else puts("NULL POINTER DETECTED"); 
     puts("---------Prueba de re_strstr--------------------------");
-    char *text = "Hello, I like pizzas, magoes, tars and tacos";
+    char *text = "Hello, I like pizzas, mangoes, tars and tacos";
     char *out = re_strstr(text, "tacos");
     if (out != re_NULL){
         printf("El valor de out es: %c\n", *out);
         printf("El siguiente valor de out debería ser: %c\n", *++out);
         printf("El siguiente valor de out debería ser: %c\n", *++out);
     } else puts("NULL POINTER DETECTED");
-
-    
+ 
     return 0;
 } 
 
