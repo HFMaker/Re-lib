@@ -1,5 +1,5 @@
 #include "re:lib.h"
-#include <stdio.h>
+
 
 /*FUNCTIONS I COULD IMPLEMENTE NEXT:
  *strncpy(), strncat() & strncmp()
@@ -15,12 +15,12 @@
  *
  * */
 
-// ------ Funciones de strings ---------------
+// ------ STRING FUNCTIONS ---------------
 
-re_size_t re_strlen(const char *str){ 
+re_size_t reStrlen(const char *str){ 
     
-    // re_strlen("Python"); -> 6
-    // re_strlen(""); -> 0
+    // reStrlen("Python"); -> 6
+    // reStrlen(""); -> 0
 
     re_size_t count = 0; 
     while (*str++) count++;
@@ -30,7 +30,7 @@ re_size_t re_strlen(const char *str){
 
 リーサイズT リーストリンレン(コンスとチャル *ストリ){
 
-    //re_strlen() but in Katakana (meme functions btw)
+    //reStrlen() but in Katakana (meme functions btw)
 
 
     リーサイズT カウント = 0;
@@ -40,28 +40,28 @@ re_size_t re_strlen(const char *str){
 
 }
 
-char* re_strchr(char *string, const char chr){
+char* reStrchr(char *string, const char chr){
 
     //char *city = Washington;
-    //re_strchr(city, 'g'); -> char* to g
-    //re_strchr(city, '#'); -> re_NULL 
+    //reStrchr(city, 'g'); -> char* to g
+    //reStrchr(city, '#'); -> reNULL 
 
-    if (!string) return re_NULL;
+    if (!string) return reNULL;
     char **ptr = &string;
     while (*string != '\0'){ if (*string == chr) return *ptr; *string++;}
 
-    return re_NULL;
+    return reNULL;
 
 }
 
-char* re_strrchr(char *string, const char chr){
+char* reStrrchr(char *string, const char chr){
 
     //char *movie = "Avengers: Endgame";
-    //re_strrchr = (movie, 'a'); -> char* to a (*++char would be 'm')
-    //re_strchr = (movie, '@'); -> re_NULL
+    //reStrrchr = (movie, 'a'); -> char* to a (*++char would be 'm')
+    //reStrrchr = (movie, '@'); -> reNULL
 
-    if (!string) return re_NULL;
-    int len = re_strlen(string);
+    if (!string) return reNULL;
+    int len = reStrlen(string);
     len--;
     
     while (string[len] != 0){
@@ -70,10 +70,10 @@ char* re_strrchr(char *string, const char chr){
         len--; 
     }
 
-    return re_NULL;
+    return reNULL;
 }
 
-char* re_strstr(const char *str1, const char *str2){
+char* reStrstr(const char *str1, const char *str2){
 
     int i = 0;
     int j = 0;
@@ -96,14 +96,14 @@ char* re_strstr(const char *str1, const char *str2){
     i++;
     }
 
-    return re_NULL;
+    return reNULL;
 }
 
-int re_strcmp(const char *str1, const char *str2){
+int reStrcmp(const char *str1, const char *str2){
                                                 
-    // re_strmcp("Rust", "Rust"); -> 0;
-    // re_strcmp("C++", "Ada"); -> Positive number
-    // re_strcmp("Kotlin", "Swift"); -> Negative number
+    // reStrmcp("Rust", "Rust"); -> 0;
+    // reStrcmp("C++", "Ada"); -> Positive number
+    // reStrcmp("Kotlin", "Swift"); -> Negative number
     
     unsigned char s1, s2;
 
@@ -119,10 +119,10 @@ int re_strcmp(const char *str1, const char *str2){
     
 }
 
-int re_tolower(char string[]){
+int reTolower(char string[]){
 
     //char name[] = "KIRITO"
-    //re_tolower(name);
+    //reTolower(name);
     //printf("%s\n", name); -> kirito
     
     int i = 0;
@@ -139,10 +139,10 @@ int re_tolower(char string[]){
     return 0;
 }
 
-int re_toupper(char string[]){
+int reToupper(char string[]){
 
     //char name[] = "Hatsune Miku"
-    //re_toupper(name);
+    //reToupper(name);
     //printf("%s\n", name) -> HATSUNE MIKU 
     
     int i = 0;
@@ -161,22 +161,22 @@ int re_toupper(char string[]){
 
 
 
-re_size_t re_strcspn(const char *str, const char *obj){
+re_size_t reStrcspn(const char *str, const char *obj){
 
-    // re_strcspn("SubaruNatsuki\n", "\n"); -> 13
+    // reStrcspn("SubaruNatsuki\n", "\n"); -> 13
 
     int count = 0;
     while (*str++) {count++; if (*str == *obj) break;}
     return count;
 }
 
-char* re_strcat(const char *restrict source, char *restrict dest){
+char* reStrcat(const char *restrict source, char *restrict dest){
 
     //char word[64] = "Hola";
-    // re_strcat("Adios", word); -> HolaAdios
+    // reStrcat("Adios", word); -> HolaAdios
 
 
-    int i = re_strlen(dest);
+    int i = reStrlen(dest);
     dest[i] = ' ';
     for (int j = 0; dest[j] != '\0' ; i++, j++, source++) dest[i] = *source;
     dest[i] = '\0';
@@ -184,14 +184,14 @@ char* re_strcat(const char *restrict source, char *restrict dest){
 
 }
 
-char* re_strcpy(char buffer[], const char *string){
+char* reStrcpy(char buffer[], const char *string){
 
     //buffer[64] = "Hi there!";
-    //re_strcpy(buffer, "How are you doing?");
+    //reStrcpy(buffer, "How are you doing?");
     //printf("%s\n", buffer); -> How are you doing?
 
     
-    if (!string || !buffer) return re_NULL;
+    if (!string || !buffer) return reNULL;
     int i = 0;
     while (string[i] != '\0') {buffer[i] = string[i], i++;}
     buffer[i] = '\0';
@@ -199,16 +199,16 @@ char* re_strcpy(char buffer[], const char *string){
 
 }
 
-char* re_strncpy(char buffer[], const char *string, int bytes){
+char* reStrncpy(char buffer[], const char *string, int bytes){
 
 
-    return re_NULL;
+    return reNULL;
 
 } 
 
-// -------- Funciones de memoria o algo así -------------
+// -------- MEMORY FUNCTIONS -------------
 
-void *re_memcpy(void *dest, const void *src, re_size_t size){
+void *reMemcpy(void *dest, const void *src, re_size_t size){
 
 unsigned char *d = dest;
 const unsigned char *s = src;
@@ -218,7 +218,7 @@ return dest;
 
 }
 
-void *re_memmove(void *dest, const void *src, re_size_t size){
+void *reMemmove(void *dest, const void *src, re_size_t size){
 
 unsigned char *d = dest;
 const unsigned char *s = src;

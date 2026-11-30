@@ -1,6 +1,6 @@
 #ifndef RE_LIB_H
 #define RE_LIB_H 
-#define re_NULL 0
+#define reNULL 0
 
 #define リーヌル 0
 #define リタルヌ return
@@ -22,20 +22,20 @@ typedef unsigned long リーサイズT;
 
 
 typedef unsigned long re_size_t;
-re_size_t re_strlen(const char *str);
+re_size_t reStrlen(const char *str);
 リーサイズT リーストリンレン(コンスとチャル *ストリ);
-int re_strcmp(const char *str1, const char *str2);
-re_size_t re_strcspn(const char *str, const char *obj);
-char* re_strcat(const char *restrict source, char *restrict dest);
-char* re_strcpy(char buffer[], const char *string);
-int re_tolower(char string[]);
-int re_toupper(char string[]);
-char* re_strchr(char *string, const char chr);
-char* re_strrchr(char *string, const char chr);
-char* re_strstr(const char *str1, const char*str2);
-char* re_strncpy(char buffer[], const char *string,  int bytes);
-void *re_memcpy(void *dest, const void *src, re_size_t size);
-void *re_memmove(void *dest, const void *src, re_size_t size);
+int reStrcmp(const char *str1, const char *str2);
+re_size_t reStrcspn(const char *str, const char *obj);
+char* reStrcat(const char *restrict source, char *restrict dest);
+char* reStrcpy(char buffer[], const char *string);
+int reTolower(char string[]);
+int reToupper(char string[]);
+char* reStrchr(char *string, const char chr);
+char* reStrrchr(char *string, const char chr);
+char* reStrstr(const char *str1, const char*str2);
+char* reStrncpy(char buffer[], const char *string,  int bytes);
+void *reMemcpy(void *dest, const void *src, re_size_t size);
+void *reMemmove(void *dest, const void *src, re_size_t size);
 
 
 
